@@ -23,7 +23,7 @@ jobs:
           fi
           git config user.name "alento-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout origin/web-completa -- index.html robots.txt sitemap.xml img
+          git checkout origin/web-completa -- index.html robots.txt sitemap.xml img fonts cookies.js aviso-legal privacidad cookies
           git add -A
           git commit -m "Lanzamiento: publicar la web completa"
           git push origin HEAD:main
