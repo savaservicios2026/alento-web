@@ -1,0 +1,29 @@
+name: Publicar bases del sorteo
+# Publica la página alentopilates.es/sorteo (carpeta sorteo/ de la rama "sorteo")
+# el 27 de diciembre a las 11:00 (hora de Madrid). No hace nada si ya está publicada.
+on:
+  schedule:
+    - cron: '0 10 27 12 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Publicar la página del sorteo
+        run: |
+          if [ -f sorteo/index.html ]; then
+            echo "La página del sorteo ya está publicada. Nada que hacer."
+            exit 0
+          fi
+          git config user.name "alento-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout origin/sorteo -- sorteo
+          git add -A
+          git commit -m "Publicar las bases del sorteo"
+          git push origin HEAD:main
